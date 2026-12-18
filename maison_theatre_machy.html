@@ -24,7 +24,7 @@ button:hover{filter:brightness(.96)}
 .pill{background:#fffefa;border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:13px}
 .pill strong{color:var(--ink)}
 h2{font:500 23px Georgia,serif;margin:25px 0 12px}
-.plan{display:grid;grid-template-columns:1.35fr .18fr 1fr 1fr 1fr 1fr;gap:9px;align-items:stretch}
+.plan{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1fr;gap:9px;align-items:stretch}
 .room{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:15px 13px;min-height:180px;display:flex;flex-direction:column;gap:9px;transition:.15s}
 .room:hover{border-color:#779681;transform:translateY(-2px)}
 .room .room-name{font:600 18px Georgia,serif}
@@ -32,7 +32,6 @@ h2{font:500 23px Georgia,serif;margin:25px 0 12px}
 .room .occupancy{font-size:13px;color:var(--green);font-weight:650}
 .room .guest{background:#eef3ed;border-radius:8px;padding:7px 8px;font-size:12px;overflow-wrap:anywhere}
 .room .guest small{display:block;color:var(--muted);font-weight:400}
-.stairs{border:1px solid var(--line);border-radius:8px;background:repeating-linear-gradient(to bottom,#e8e5db 0 3px,#fffefa 3px 12px);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;color:#7a8178;font-size:10px;letter-spacing:.08em}
 .legend{color:var(--muted);font-size:12px;margin:10px 0}
 .empty{font-size:12px;color:#92988f;font-style:italic}
 .list{display:grid;gap:8px}
@@ -49,11 +48,56 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .wide{grid-column:1/-1}
 .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
 .notice{font-size:13px;color:var(--red);min-height:20px;margin-top:8px}
-@media(max-width:760px){.plan{grid-template-columns:1fr 1fr}.stairs{min-height:85px;writing-mode:horizontal-tb;grid-column:1/-1}.room{min-height:155px}.room:first-child{grid-column:1/-1}}
+@media(max-width:760px){.plan{grid-template-columns:1fr 1fr}.room{min-height:155px}.room:first-child{grid-column:1/-1}}
 @media(max-width:420px){.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.booking{align-items:flex-start;flex-wrap:wrap}.booking .info{flex-basis:65%}}
 @media print{header{background:white;color:#111;padding:10px 0}header p{color:#333}main{margin:0;padding:10px}.toolbar,.actions,.booking button,footer{display:none!important}.room{break-inside:avoid;min-height:130px}.plan{gap:5px}}
+.calbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.calbar strong{font:500 19px Georgia,serif;min-width:150px;text-align:center;text-transform:capitalize}
+.calbar button{padding:8px 14px}
+.calwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:13px}
+.cal{--rw:120px;min-width:calc(var(--rw) + var(--days)*30px)}
+.calhead,.calrow{display:grid;grid-template-columns:var(--rw) 1fr}
+.calhead{border-bottom:1px solid var(--line);background:#f1f0e8}
+.caldays,.calbg{display:grid;grid-template-columns:repeat(var(--days),1fr)}
+.calcorner,.calroom{position:sticky;left:0;z-index:3;border-right:1px solid var(--line)}
+.calcorner{background:#f1f0e8}.calroom{background:var(--card)}
+.calroom{padding:8px 10px;font:600 14px Georgia,serif;display:flex;flex-direction:column;justify-content:center}
+.calroom small{font:400 11px system-ui;color:var(--muted)}
+.calrow{border-bottom:1px solid var(--line)}.calrow:last-child{border-bottom:0}
+.d{text-align:center;padding:5px 0;font-size:12px;cursor:pointer;border-left:1px solid var(--line);line-height:1.25}
+.d small{display:block;font-size:10px;color:var(--muted)}
+.d b{display:inline-block;min-width:20px;border-radius:99px;font-weight:600}
+.d.we,.c.we{background:#f4f2e9}
+.d.sel,.c.sel{background:var(--pale)}
+.d.today b{background:var(--green);color:#fff}
+.d:hover{background:var(--pale)}
+.caltrack{position:relative}
+.calbg{position:absolute;inset:0}
+.c{border-left:1px solid var(--line);cursor:pointer}.c:hover{background:#e3ede5}
+.calbook{position:absolute;height:24px;border-radius:7px;padding:0 8px;font-size:12px;line-height:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:1px solid #0003;color:var(--ink);z-index:1}
+.calbook:hover{filter:brightness(.94)}
+@media(max-width:760px){.cal{--rw:88px}.calroom{padding:6px;font-size:13px}}
+
+@media print{
+ @page{size:landscape;margin:10mm}
+ body{background:white!important;color:#111!important}
+ header{background:white!important;color:#111!important;padding:0 0 8px!important;border-bottom:1px solid #999}
+ header p{color:#333!important}
+ main{max-width:none;margin:0;padding:8px 0}
+ .toolbar,#summary,#planHeading,#plan,.legend:not(#calendarLegend),#bookingHeading,#bookingList,footer,
+ #calPrev,#calNext,#calToday,#calMode,#printCalendar{display:none!important}
+ #calendarHeading{display:block!important;margin:10px 0 8px;font-size:20px}
+ .calwrap{overflow:visible;border:1px solid #bbb}
+ .cal{min-width:0!important;--rw:125px!important}
+ .calhead,.calrow{grid-template-columns:var(--rw) minmax(0,1fr)}
+ .caldays,.calbg{grid-template-columns:repeat(var(--days),minmax(0,1fr))}
+ .calroom{background:#f5f5f5!important}
+ .calbook,.d,.c{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #calendarLegend{display:block!important;font-size:10px;margin-top:8px}
+}
+
 </style>
-</head>
+<script type="text/javascript" nonce="e027fd47c9be4d1eaaaa99de48f" src="//local.adguard.org?ts=1797603673993&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000364081f49ea8aa5737673769%26fn%3Dmaison_theatre_machy_calendrier_impression.html%26cd%3Dattachment%26ts%3D499334%26p%3Dfs%26cid%3D1%26sig%3De99195ab8bb6977557490e6c58503f85e73ecd8355e0118bdfc218bfd6030de5%26v%3D0&amp;app=msedge.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="e027fd47c9be4d1eaaaa99de48f" src="//local.adguard.org?ts=1797603673993&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script></head>
 <body>
 <header><div class="eyebrow">Maison-Théâtre de Machy · Hôtellerie</div><h1>Plan des chambres</h1><p>Les séjours et les lits occupés, en un coup d’œil.</p></header>
 <main>
@@ -65,23 +109,34 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
  <button class="quiet" onclick="window.print()">Imprimer</button>
 </section>
 <div class="summary" id="summary"></div>
-<h2>Plan de l’étage</h2>
+<h2 id="planHeading">Plan de l’étage</h2>
 <div class="plan" id="plan"></div>
-<div class="legend">Clique sur une chambre pour consulter ses séjours ou en ajouter un. Les dates de départ sont considérées comme non occupées.</div>
-<h2>Séjours à cette date</h2>
+<div class="legend">Clique sur une chambre pour voir ses séjours en cours et à venir, ou en ajouter un. Les dates de départ sont considérées comme non occupées.</div>
+<h2>Calendrier</h2>
+<div class="calbar"><button class="quiet" id="calPrev" aria-label="Mois précédent">‹</button><strong id="calTitle"></strong><button class="quiet" id="calNext" aria-label="Mois suivant">›</button><button class="secondary" id="calToday">Aujourd’hui</button><select id="calMode" aria-label="Période du calendrier"><option value="month">Mois</option><option value="week">Semaine</option></select><button class="primary" id="printCalendar">Imprimer le calendrier</button></div>
+<div class="calwrap"><div id="calendar"></div></div>
+<div class="legend" id="calendarLegend">Clique sur un séjour pour le modifier, sur une case vide pour ajouter un séjour à cette date, ou sur un jour (en haut) pour afficher son occupation. Une barre commence et finit en milieu de case : le matin du départ, la chambre est libre pour une nouvelle arrivée.</div>
+<h2 id="bookingHeading">Séjours à cette date</h2>
 <div class="list" id="bookingList"></div>
 <footer>Les données sont enregistrées dans le navigateur de cet appareil. Pense à exporter régulièrement une sauvegarde JSON pour ne pas les perdre. Pour partager les mêmes données entre plusieurs personnes, il faudra ensuite héberger l’application avec une base de données commune.</footer>
 </main>
+<div class="modal-backdrop" id="roomBackdrop">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+  <div class="modal-head"><div><h2 id="roomTitle"></h2><p id="roomSub"></p></div><button class="quiet" id="closeRoom" aria-label="Fermer">✕</button></div>
+  <div class="list" id="roomList"></div>
+  <div class="actions"><button type="button" class="primary" id="roomAdd">＋ Ajouter un séjour</button></div>
+ </section>
+</div>
 <div class="modal-backdrop" id="modalBackdrop">
  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-head"><div><h2 id="modalTitle">Ajouter un séjour</h2><p id="modalSubtitle">Renseigne les informations du séjour.</p></div><button class="quiet" id="closeModal" aria-label="Fermer">✕</button></div>
-  <form id="bookingForm">
+  <form id="bookingForm" novalidate>
    <div class="formgrid">
-    <div class="wide"><label for="person">Nom et prénom</label><input id="person" required maxlength="100" placeholder="Nom de la personne"></div>
+    <div class="wide"><label for="person">Nom et prénom</label><input id="person" maxlength="100" placeholder="Nom de la personne"></div>
     <div><label for="roomSelect">Chambre</label><select id="roomSelect"></select></div>
-    <div><label for="bedsCount">Nombre de lits</label><input id="bedsCount" type="number" min="1" value="1" required></div>
-    <div><label for="arrival">Arrivée</label><input id="arrival" type="date" required></div>
-    <div><label for="departure">Départ</label><input id="departure" type="date" required></div>
+    <div><label for="bedsCount">Nombre de lits</label><input id="bedsCount" type="number" inputmode="numeric" min="1" value="1"></div>
+    <div><label for="arrival">Arrivée</label><input id="arrival" type="text" inputmode="numeric" autocomplete="off" placeholder="JJ/MM/AAAA" maxlength="10"></div>
+    <div><label for="departure">Départ</label><input id="departure" type="text" inputmode="numeric" autocomplete="off" placeholder="JJ/MM/AAAA" maxlength="10"></div>
     <div class="wide"><label for="notes">Notes (facultatif)</label><textarea id="notes" rows="2" placeholder="Informations utiles…"></textarea></div>
    </div>
    <div class="notice" id="formError" role="alert"></div>
@@ -93,15 +148,27 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
 const rooms=[
  {id:"grande",name:"Grande chambre",beds:3},
  {id:"cerisaie",name:"Cerisaie",beds:2},
- {id:"tambour",name:"Tambour",beds:2},
+ {id:"tambour",name:"Tabarly",beds:2},
  {id:"studio",name:"Studio",beds:3},
  {id:"bucher",name:"Studio Bûcher",beds:3}
 ];
 const $=id=>document.getElementById(id);
 const today=new Date();const localISO=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 $("viewDate").value=localISO(today);
-let bookings=JSON.parse(localStorage.getItem("machyBookings")||"[]"),editingId=null;
+let bookings=JSON.parse(localStorage.getItem("machyBookings")||"[]"),editingId=null,pendingDelete=null,deleteTimer=null,calMonth=$("viewDate").value.slice(0,7);
 const roomById=id=>rooms.find(r=>r.id===id);
+// Dates saisies au clavier numérique (JJ/MM/AAAA) : le clavier reste ouvert d'un champ à l'autre.
+const toFR=s=>s?s.split("-").reverse().join("/"):"";
+const toISO=s=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s).trim());if(!m)return"";const [,d,mo,y]=m;const dt=new Date(`${y}-${mo}-${d}T12:00:00`);return dt.getFullYear()===+y&&dt.getMonth()+1===+mo&&dt.getDate()===+d?`${y}-${mo}-${d}`:""};
+[["arrival","departure"],["departure",null]].forEach(([id,next])=>{
+ const el=document.getElementById(id);
+ el.addEventListener("input",()=>{
+  const d=el.value.replace(/\D/g,"").slice(0,8);
+  const v=d.slice(0,2)+(d.length>2?"/"+d.slice(2,4):"")+(d.length>4?"/"+d.slice(4):"");
+  if(el.value!==v)el.value=v;
+  if(next&&v.length===10&&toISO(v)&&!document.getElementById(next).value)document.getElementById(next).focus();
+ });
+});
 const active=(b,date)=>b.arrival<=date&&date<b.departure;
 const fmt=s=>s?new Date(s+"T12:00:00").toLocaleDateString("fr-FR"):"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -113,37 +180,93 @@ function render(){
  $("summary").innerHTML=`<span class="pill"><strong>${occupied.length}</strong> séjour(s) en cours</span><span class="pill"><strong>${used}/${total}</strong> lits occupés</span><span class="pill"><strong>${total-used}</strong> lit(s) disponible(s)</span>`;
  $("plan").innerHTML=rooms.map((r,i)=>{
   const list=occupied.filter(b=>b.room===r.id),n=list.reduce((s,b)=>s+Number(b.count),0);
-  return `${i===1?'<div class="stairs">ESCALIER</div>':""}<button class="room" data-room="${r.id}">
+  return `<button class="room" data-room="${r.id}">
    <span class="room-name">${r.name}</span><span class="beds">${r.beds} lits</span>
    <span class="occupancy">${n}/${r.beds} lit(s) occupé(s)</span>
    ${list.length?list.map(b=>`<span class="guest">${esc(b.person)} · ${b.count} lit(s)<small>${fmt(b.arrival)} → ${fmt(b.departure)}</small></span>`).join(""):'<span class="empty">Aucun séjour à cette date</span>'}
   </button>`;
  }).join("");
- $("plan").querySelectorAll("[data-room]").forEach(el=>el.addEventListener("click",()=>openModal(el.dataset.room)));
- $("bookingList").innerHTML=occupied.length?occupied.sort((a,b)=>a.room.localeCompare(b.room)).map(b=>`<div class="booking"><div class="info"><strong>${esc(b.person)}</strong><small>${fmt(b.arrival)} au ${fmt(b.departure)} · ${b.count} lit(s)${b.notes?" · "+esc(b.notes):""}</small></div><span class="roomtag">${esc(roomById(b.room)?.name||"Chambre")}</span><button class="quiet" data-edit="${b.id}">Modifier</button><button class="quiet" data-delete="${b.id}">Supprimer</button></div>`).join(""):'<div class="empty">Aucun séjour prévu à cette date.</div>';
+ $("plan").querySelectorAll("[data-room]").forEach(el=>el.addEventListener("click",()=>openRoom(el.dataset.room)));
+ $("bookingList").innerHTML=occupied.length?occupied.sort((a,b)=>a.room.localeCompare(b.room)).map(b=>`<div class="booking"><div class="info"><strong>${esc(b.person)}</strong><small>${fmt(b.arrival)} au ${fmt(b.departure)} · ${b.count} lit(s)${b.notes?" · "+esc(b.notes):""}</small></div><span class="roomtag">${esc(roomById(b.room)?.name||"Chambre")}</span><button class="quiet" data-edit="${b.id}">Modifier</button><button class="quiet" data-delete="${b.id}"${pendingDelete===b.id?' style="background:var(--red);color:white;border-color:var(--red)"':""}>${pendingDelete===b.id?"Confirmer ?":"Supprimer"}</button></div>`).join(""):'<div class="empty">Aucun séjour prévu à cette date.</div>';
  $("bookingList").querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("click",()=>openModal(null,el.dataset.edit)));
  $("bookingList").querySelectorAll("[data-delete]").forEach(el=>el.addEventListener("click",()=>removeBooking(el.dataset.delete)));
+ renderCalendar();
+ if(openRoomId)renderRoomModal();
 }
-function openModal(roomId=null,id=null){
+let openRoomId=null;
+function openRoom(id){openRoomId=id;renderRoomModal();$("roomBackdrop").classList.add("open")}
+function closeRoom(){openRoomId=null;$("roomBackdrop").classList.remove("open")}
+function renderRoomModal(){
+ const r=roomById(openRoomId);if(!r)return;const now=localISO(today);
+ const list=bookings.filter(b=>b.room===r.id&&b.departure>now).sort((a,b)=>a.arrival.localeCompare(b.arrival));
+ $("roomTitle").textContent=r.name;
+ $("roomSub").textContent=`${r.beds} lits · ${list.length?list.length+" séjour(s) en cours ou à venir":"aucun séjour à venir"}`;
+ $("roomList").innerHTML=list.length?list.map(b=>`<div class="booking"><div class="info"><strong>${esc(b.person)}${b.arrival<=now?' <span class="roomtag">En cours</span>':""}</strong><small>${fmt(b.arrival)} → ${fmt(b.departure)} · ${b.count} lit(s)${b.notes?" · "+esc(b.notes):""}</small></div><button class="quiet" data-redit="${esc(b.id)}">Modifier</button><button class="quiet" data-rdel="${esc(b.id)}"${pendingDelete===b.id?' style="background:var(--red);color:white;border-color:var(--red)"':""}>${pendingDelete===b.id?"Confirmer ?":"Supprimer"}</button></div>`).join(""):'<div class="empty">Aucun séjour programmé dans cette chambre.</div>';
+}
+const COLORS=["#cfe3d4","#ecdcb8","#d6dcee","#efd3cd","#ddd5ea"];
+const colorOf=id=>COLORS[[...String(id)].reduce((n,c)=>n+c.charCodeAt(0),0)%COLORS.length];
+function renderCalendar(){
+ const mode=$("calMode").value;
+ const selected=$("viewDate").value||localISO(today);
+ let dates=[];
+ if(mode==="week"){
+  const anchor=new Date(selected+"T12:00:00");
+  anchor.setDate(anchor.getDate()-((anchor.getDay()+6)%7));
+  for(let i=0;i<7;i++){const d=new Date(anchor);d.setDate(anchor.getDate()+i);dates.push(localISO(d))}
+ }else{
+  const [y,m]=calMonth.split("-").map(Number),n=new Date(y,m,0).getDate();
+  for(let i=1;i<=n;i++)dates.push(`${calMonth}-${String(i).padStart(2,"0")}`);
+ }
+ const days=dates.length,first=dates[0],last=new Date(dates[days-1]+"T12:00:00");
+ last.setDate(last.getDate()+1);const next=localISO(last),now=localISO(today);
+ const parse=d=>new Date(d+"T12:00:00"),diff=(a,b)=>Math.round((parse(a)-parse(b))/86400000);
+ const dayInfo=dates.map(date=>{const d=parse(date),wd=d.getDay();return{d:d.getDate(),date,wd,cls:(wd===0||wd===6?" we":"")+(date===now?" today":"")+(date===selected?" sel":"")}});
+ $("calTitle").textContent=mode==="week"
+  ?`Semaine du ${parse(first).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})} au ${parse(dates[6]).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}`
+  :parse(first).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ const head=dayInfo.map(x=>`<div class="d${x.cls}" data-day="${x.date}"><small>${["D","L","M","M","J","V","S"][x.wd]}</small><b>${x.d}</b></div>`).join("");
+ const rows=rooms.map(r=>{
+  const list=bookings.filter(b=>b.room===r.id&&b.arrival<next&&b.departure>first).sort((a,b)=>a.arrival.localeCompare(b.arrival));
+  const lanes=[];
+  const chips=list.map(b=>{
+   const start=Math.max(0,diff(b.arrival,first)-.5),finish=Math.min(days,diff(b.departure,first)-.5);
+   if(finish<=start)return "";
+   let lane=lanes.findIndex(end=>end<=start);if(lane<0){lane=lanes.length;lanes.push(0)}lanes[lane]=finish;
+   return `<div class="calbook" data-book="${esc(b.id)}" style="left:${start/days*100}%;width:${(finish-start)/days*100}%;top:${5+lane*28}px;background:${colorOf(b.id)}" title="${esc(b.person)} · ${fmt(b.arrival)} → ${fmt(b.departure)} · ${b.count} lit(s)">${esc(b.person)} · ${b.count}</div>`;
+  }).join("");
+  const h=Math.max(1,lanes.length)*28+10;
+  const cells=dayInfo.map(x=>`<div class="c${x.cls}" data-room="${r.id}" data-date="${x.date}"></div>`).join("");
+  return `<div class="calrow"><div class="calroom">${r.name}<small>${r.beds} lits</small></div><div class="caltrack" style="height:${h}px"><div class="calbg">${cells}</div>${chips}</div></div>`;
+ }).join("");
+ $("calendar").innerHTML=`<div class="cal" style="--days:${days}"><div class="calhead"><div class="calcorner"></div><div class="caldays">${head}</div></div>${rows}</div>`;
+}
+function openModal(roomId=null,id=null,date=null){
  editingId=id;const b=id?bookings.find(x=>x.id===id):null;
  $("modalTitle").textContent=b?"Modifier le séjour":"Ajouter un séjour";
  $("modalSubtitle").textContent=b?"Modifie les informations puis enregistre.":"Une ligne correspond à un séjour dans une chambre.";
  $("roomSelect").innerHTML=rooms.map(r=>`<option value="${r.id}">${r.name} (${r.beds} lits)</option>`).join("");
  $("roomSelect").value=b?.room||roomId||rooms[0].id;
  $("person").value=b?.person||"";$("bedsCount").value=b?.count||1;
- $("arrival").value=b?.arrival||$("viewDate").value;$("departure").value=b?.departure||"";
+ $("arrival").value=toFR(b?.arrival||date||$("viewDate").value);$("departure").value=toFR(b?.departure||"");
  $("notes").value=b?.notes||"";$("formError").textContent="";
  $("bedsCount").max=roomById($("roomSelect").value).beds;
  $("modalBackdrop").classList.add("open");
 }
 function closeModal(){$("modalBackdrop").classList.remove("open")}
-function removeBooking(id){if(confirm("Supprimer ce séjour ?")){bookings=bookings.filter(b=>b.id!==id);save()}}
+// Confirmation en deux clics (confirm() est bloqué dans certains navigateurs / applications).
+function removeBooking(id){
+ if(pendingDelete!==id){pendingDelete=id;clearTimeout(deleteTimer);deleteTimer=setTimeout(()=>{pendingDelete=null;render()},4000);render();return}
+ clearTimeout(deleteTimer);pendingDelete=null;bookings=bookings.filter(b=>String(b.id)!==String(id));save();
+}
 $("roomSelect").addEventListener("change",()=>{$("bedsCount").max=roomById($("roomSelect").value).beds});
 $("bookingForm").addEventListener("submit",e=>{
- e.preventDefault();const room=$("roomSelect").value,arrival=$("arrival").value,departure=$("departure").value,count=Number($("bedsCount").value);
+ e.preventDefault();const room=$("roomSelect").value,arrival=toISO($("arrival").value),departure=toISO($("departure").value),count=Number($("bedsCount").value);
  const capacity=roomById(room).beds;
- if(!arrival||!departure||departure<=arrival){$("formError").textContent="La date de départ doit être après la date d’arrivée.";return}
- if(count<1||count>capacity){$("formError").textContent=`Cette chambre dispose de ${capacity} lits au maximum.`;return}
+ if(!$("person").value.trim()){$("formError").textContent="Indique le nom de la personne.";$("person").focus();return}
+ if(!arrival){$("formError").textContent="Date d’arrivée invalide (format JJ/MM/AAAA).";return}
+ if(!departure){$("formError").textContent="Date de départ invalide (format JJ/MM/AAAA).";return}
+ if(departure<=arrival){$("formError").textContent="La date de départ doit être après la date d’arrivée.";return}
+ if(!Number.isInteger(count)||count<1||count>capacity){$("formError").textContent=`Cette chambre dispose de ${capacity} lits au maximum.`;return}
  const conflict=bookings.filter(b=>b.room===room&&b.id!==editingId&&arrival<b.departure&&departure>b.arrival).reduce((n,b)=>n+Number(b.count),0);
  // Vérifie la capacité sur chaque segment de dates concerné, pas seulement au jour d'arrivée.
  const boundaries=[arrival,...bookings.filter(b=>b.room===room&&b.id!==editingId&&b.arrival<departure&&b.departure>arrival).flatMap(b=>[b.arrival,b.departure]),departure].filter(d=>d>=arrival&&d<=departure);
@@ -153,9 +276,37 @@ $("bookingForm").addEventListener("submit",e=>{
  closeModal();save();
 });
 $("addBtn").addEventListener("click",()=>openModal());
+$("closeRoom").addEventListener("click",closeRoom);
+$("roomBackdrop").addEventListener("click",e=>{if(e.target===$("roomBackdrop"))closeRoom()});
+$("roomAdd").addEventListener("click",()=>openModal(openRoomId));
+$("roomList").addEventListener("click",e=>{
+ const ed=e.target.closest("[data-redit]");if(ed){openModal(null,ed.dataset.redit);return}
+ const del=e.target.closest("[data-rdel]");if(del)removeBooking(del.dataset.rdel);
+});
 $("closeModal").addEventListener("click",closeModal);$("cancelBtn").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
-$("viewDate").addEventListener("change",render);
+$("viewDate").addEventListener("change",()=>{if($("viewDate").value)calMonth=$("viewDate").value.slice(0,7);render()});
+const shiftCalendar=n=>{
+ if($("calMode").value==="week"){
+  const d=new Date(($("viewDate").value||localISO(today))+"T12:00:00");d.setDate(d.getDate()+n*7);
+  $("viewDate").value=localISO(d);calMonth=$("viewDate").value.slice(0,7);
+ }else{
+  const [y,m]=calMonth.split("-").map(Number),d=new Date(y,m-1+n,1);
+  calMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+  $("viewDate").value=calMonth+"-01";
+ }
+ render();
+};
+$("calPrev").addEventListener("click",()=>shiftCalendar(-1));
+$("calNext").addEventListener("click",()=>shiftCalendar(1));
+$("calMode").addEventListener("change",render);
+$("printCalendar").addEventListener("click",()=>window.print());
+$("calToday").addEventListener("click",()=>{$("viewDate").value=localISO(today);calMonth=$("viewDate").value.slice(0,7);render()});
+$("calendar").addEventListener("click",e=>{
+ const bk=e.target.closest("[data-book]");if(bk){openModal(null,bk.dataset.book);return}
+ const c=e.target.closest(".c");if(c){openModal(c.dataset.room,null,c.dataset.date);return}
+ const h=e.target.closest("[data-day]");if(h){$("viewDate").value=h.dataset.day;render()}
+});
 $("exportBtn").addEventListener("click",()=>{
  const blob=new Blob([JSON.stringify({app:"Machy-Hotellerie",version:1,bookings},null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="machy-sejours-"+localISO(new Date())+".json";a.click();URL.revokeObjectURL(a.href);
